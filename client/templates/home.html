@@ -1,0 +1,9 @@
+<div class="jumbotron">
+    <h1 class="display-4">Dynamic Privileges Admin Panel</h1>
+    <p class="lead">Welcome to the admin panel where you can manage user privileges dynamically.</p>
+    <hr class="my-4">
+    <p>Please login to access your account and manage privileges.</p>
+    <a class="btn btn-primary btn-lg" href="#!/login" role="button" ng-if="!isAuthenticated()">Login</a>
+    <a class="btn btn-primary btn-lg" href="#!/admin" role="button" ng-if="isAuthenticated() && isAdmin()">Go to Admin Panel</a>
+    <a class="btn btn-primary btn-lg" href="#!/users" role="button" ng-if="isAuthenticated() && !isAdmin()">View My Profile</a>
+</div>

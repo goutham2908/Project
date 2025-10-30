@@ -1,0 +1,52 @@
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h4>Users</h4>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action"
+                       ng-repeat="user in users"
+                       ng-click="selectUser(user)"
+                       ng-class="{'active': selectedUser._id === user._id}">
+                        {{user.username}}
+                        <span class="badge badge-secondary float-right">{{user.role}}</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card" ng-if="selectedUser">
+            <div class="card-header">
+                <h4>Manage Privileges - {{selectedUser.username}}</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-danger" ng-if="error">
+                    {{error}}
+                </div>
+                <form ng-submit="updatePrivileges()">
+                    <div class="form-group" ng-repeat="privilege in availablePrivileges">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" 
+                                   id="privilege-{{$index}}"
+                                   ng-model="selectedUser.privileges[$index].isEnabled">
+                            <label class="custom-control-label" for="privilege-{{$index}}">
+                                {{privilege.name}}
+                                <small class="text-muted">- {{privilege.description}}</small>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" ng-disabled="loading">
+                        <span ng-if="loading">Updating...</span>
+                        <span ng-if="!loading">Update Privileges</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="alert alert-info" ng-if="!selectedUser">
+            Please select a user from the list to manage their privileges.
+        </div>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4>My Profile</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-danger" ng-if="error">
+                    {{error}}
+                </div>
+                <div ng-if="loading" class="text-center">
+                    <p>Loading profile...</p>
+                </div>
+                <div ng-if="!loading && currentUser">
+                    <h5>User Information</h5>
+                    <dl class="row">
+                        <dt class="col-sm-3">Username:</dt>
+                        <dd class="col-sm-9">{{currentUser.username}}</dd>
+                        
+                        <dt class="col-sm-3">Email:</dt>
+                        <dd class="col-sm-9">{{currentUser.email}}</dd>
+                        
+                        <dt class="col-sm-3">Role:</dt>
+                        <dd class="col-sm-9">{{currentUser.role}}</dd>
+                    </dl>
+
+                    <h5>My Privileges</h5>
+                    <div class="list-group">
+                        <div class="list-group-item" ng-repeat="privilege in currentUser.privileges">
+                            <h6 class="mb-1">{{privilege.name}}</h6>
+                            <p class="mb-1 text-muted">{{privilege.description}}</p>
+                            <small class="text-success" ng-if="privilege.isEnabled">Enabled</small>
+                            <small class="text-danger" ng-if="!privilege.isEnabled">Disabled</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

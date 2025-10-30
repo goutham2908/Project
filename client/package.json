@@ -1,0 +1,14 @@
+{
+  "name": "dynamic-privileges-admin-panel-client",
+  "version": "1.0.0",
+  "description": "AngularJS client for dynamic user privileges management",
+  "scripts": {
+    "start": "http-server -a localhost -p 8080 -c-1"
+  },
+  "dependencies": {
+    "angular": "^1.8.2",
+    "angular-route": "^1.8.2",
+    "bootstrap": "^4.6.0",
+    "http-server": "^14.0.0"
+  }
+}
